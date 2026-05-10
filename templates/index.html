@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Welcome to ExpenTrack{% endblock %}
+
+{% block content %}
+<div class="landing-container">
+    <div class="hero-section">
+        <h1>Take Control of Your <span class="text-gradient">Finances</span></h1>
+        <p>A simple, elegant, and secure way to track your income and expenses.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Login</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-secondary">Register</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Add Expense{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card glass-panel">
+        <form action="{{ url_for('expenses.add') }}" method="POST" class="standard-form">
+            <div class="form-group">
+                <label for="amount">Amount ($)</label>
+                <input type="number" step="0.01" id="amount" name="amount" required>
+            </div>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Education">Education</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="3"></textarea>
+            </div>
+            <div class="form-actions">
+                <a href="{{ url_for('expenses.index') }}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Expense</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
